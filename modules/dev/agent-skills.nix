@@ -9,7 +9,6 @@ let
     "grill-with-docs"
     "grilling"
     "jj"
-    "papercuts"
     "reference-repository"
     "rtk"
     "show-me"
@@ -27,9 +26,6 @@ in
     }:
     let
       skillSource = ../../assets/agent-skills;
-      papercutsSource = pkgs.writeText "papercuts.ts" (
-        builtins.readFile ../../assets/papercuts/papercuts.ts
-      );
       sharedAgentInstructions = ../../assets/agent-instructions/AGENTS.md;
 
       deploySkills =
@@ -178,14 +174,6 @@ in
           '';
         };
 
-      papercuts = pkgs.writeShellApplication {
-        name = "papercuts";
-        runtimeInputs = [ pkgs.nodejs_24 ];
-        text = ''
-          exec node --experimental-strip-types ${papercutsSource} "$@"
-        '';
-      };
-
       antislop = mkTracker {
         command = "antislop";
         recordName = "antislop";
@@ -199,7 +187,6 @@ in
         pkgs.rtk
         pkgs.jujutsu
         antislop
-        papercuts
 
         # Executable dependencies for the shared Astahmer skill bundle.
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.ast-outline
