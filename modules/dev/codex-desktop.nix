@@ -73,6 +73,13 @@ let
           command = lib.getExe pkgs.mcp-nixos;
           enabled = true;
         };
+        # Relay to the running Paper desktop app (modules/apps/paper.nix),
+        # which installs this CLI on first launch.
+        paper = {
+          command = "${homeDirectory}/.paper/bin/paper";
+          args = [ "mcp" ];
+          enabled = true;
+        };
       };
     };
 
