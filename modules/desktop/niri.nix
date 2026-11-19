@@ -115,6 +115,16 @@ in
       gtk.enable = true;
       gtk.gtk4.theme = null;
 
+      # Apps such as Wine and Chrome write ~/.local/share/applications/mimeinfo.cache.
+      # GIO, and so the OpenURI portal, trusts it over the .desktop files, so
+      # a handler Home Manager adds later (e.g. paper://) shows "No Apps
+      # Available". Rebuild it after every activation.
+      home.activation.updateUserDesktopDatabase = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        if [ -d "$HOME/.local/share/applications" ]; then
+          run ${pkgs.desktop-file-utils}/bin/update-desktop-database "$HOME/.local/share/applications"
+        fi
+      '';
+
       programs.niri.settings = {
         # Window rules
         window-rules = [
