@@ -38,6 +38,7 @@ let
     "chrome"
     "discord"
     "gologin"
+    "paper"
     "bitwarden"
     "gparted"
     "streamdeck"
