@@ -78,8 +78,19 @@ in
 
   # Home Manager side: niri keybindings, layout, and startup
   flake.modules.homeManager.niri =
-    { pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     let
+      nixDefaultApplications =
+        pkgs.runCommand "default-applications-mimeapps.list" { } ''
+          ${pkgs.gawk}/bin/awk '/^\[/ { keep = ($0 == "[Default Applications]") } keep' \
+            ${config.xdg.configFile."mimeapps.list".source} > $out
+        '';
+
       # Chrome can set an extension popup's title after it opens, too late for
       # an open-floating window rule to match it.
       floatBitwardenPopups = pkgs.writeShellApplication {
@@ -124,6 +135,18 @@ in
       # Let HM manage GTK settings so cursor theme propagates to GTK apps
       gtk.enable = true;
       gtk.gtk4.theme = null;
+
+      # Nix-declared handlers (xdg.mimeApps) win; choices made in the "Open
+      # With" dialog are the fallback. Lookups read <desktop>-mimeapps.list
+      # before mimeapps.list, so Nix owns the desktop-specific files and leaves
+      # ~/.config/mimeapps.list writable for the dialog. "gnome" is the desktop
+      # name the portal runs under (see the NixOS half).
+      # Desktop-specific files may only hold [Default Applications]; Home
+      # Manager's ~/.local/share/applications/mimeapps.list keeps the added and
+      # removed associations.
+      xdg.configFile."mimeapps.list".enable = false;
+      xdg.configFile."niri-mimeapps.list".source = nixDefaultApplications;
+      xdg.configFile."gnome-mimeapps.list".source = nixDefaultApplications;
 
       # Dark Breeze colors for Qt/KDE windows, matching the GTK prefer-dark
       # setting. kdeglobals stays writable because KDE apps store state in it.
