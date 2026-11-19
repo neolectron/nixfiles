@@ -18,6 +18,9 @@ in
           "kde"
           "gtk"
         ];
+        # The "Open With" dialog OpenURI shows. KDE's has search, all installed
+        # apps and "Choose Other…"; GNOME's lists only registered handlers.
+        "org.freedesktop.impl.portal.AppChooser" = [ "kde" ];
         "org.freedesktop.impl.portal.Access" = [ "gtk" ];
         "org.freedesktop.impl.portal.Notification" = [
           "kde"
