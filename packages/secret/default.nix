@@ -4,6 +4,8 @@
   fetchFromGitHub,
   swift,
   swiftpm,
+  swiftPackages,
+  autoPatchelfHook,
   makeWrapper,
   bash,
   zsh,
@@ -32,6 +34,16 @@ stdenv.mkDerivation {
     swift
     swiftpm
     makeWrapper
+    autoPatchelfHook
+  ];
+  # The Swift 6.4 toolchain links Foundation and Dispatch from its SDK but
+  # records only the stdlib in the binary's RUNPATH. autoPatchelfHook adds
+  # these core libraries (libFoundation*, libdispatch, libswiftDispatch,
+  # libBlocksRuntime) to the RUNPATH and the runtime closure.
+  buildInputs = [
+    swiftPackages.swift-corelibs-foundation
+    swiftPackages.swift-corelibs-libdispatch
+    swiftPackages.swift-foundation
   ];
   nativeCheckInputs = [
     python3
