@@ -51,6 +51,13 @@ in
 
       systemd.user.services.xdg-desktop-portal.serviceConfig.Environment = "XDG_CURRENT_DESKTOP=gnome";
 
+      # The KDE portal dialogs (Open With, file chooser) and KDE apps read their
+      # style, icons and colors from Plasma's settings; without this they fall
+      # back to unstyled Qt.
+      qt.enable = true;
+      qt.platformTheme = lib.mkDefault "kde";
+      qt.style = lib.mkDefault "breeze";
+
       # Electron apps on Wayland
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -118,6 +125,14 @@ in
       gtk.enable = true;
       gtk.gtk4.theme = null;
 
+      # Dark Breeze colors for Qt/KDE windows, matching the GTK prefer-dark
+      # setting. kdeglobals stays writable because KDE apps store state in it.
+      home.activation.kdeColorScheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if ! grep -qx 'ColorScheme=BreezeDark' "$HOME/.config/kdeglobals" 2>/dev/null; then
+          run ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-colorscheme BreezeDark
+        fi
+      '';
+
       # Apps such as Wine and Chrome write ~/.local/share/applications/mimeinfo.cache.
       # GIO, and so the OpenURI portal, trusts it over the .desktop files, so
       # a handler Home Manager adds later (e.g. paper://) shows "No Apps
@@ -144,6 +159,16 @@ in
                 bottom-right = r;
               };
             clip-to-geometry = true;
+          }
+
+          # KDE portal dialogs (Open With, file chooser)
+          {
+            matches = [
+              { app-id = "^org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde$"; }
+            ];
+            open-floating = true;
+            default-column-width.fixed = 760;
+            default-window-height.fixed = 560;
           }
 
           # Chrome / Chromium Picture-in-Picture
