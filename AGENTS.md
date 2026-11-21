@@ -109,10 +109,10 @@ Use a lowercase, specific type such as `feat`, `fix`, `docs`, `refactor`,
 
 ## Stream Deck
 
-Stream Deck Studio and `system-control` live in `~/dev/streamdeck`
-(`github:neolectron/streamdeck`), consumed as the `streamdeck` flake input.
+Stream Deck Studio (`@systemcontrol/streamdeck`) and `@systemcontrol/linux` live in `~/dev/systemcontrol`
+(`github:neolectron/systemcontrol`), consumed as the `systemcontrol` flake input.
 Edit them there; here only `modules/apps/streamdeck.nix` and the frostbit udev
-rule remain. Pick up a pushed change with `nix flake update streamdeck`.
+rule remain. Pick up a pushed change with `nix flake update systemcontrol`.
 
 ## MCP Tools
 

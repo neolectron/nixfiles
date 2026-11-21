@@ -80,11 +80,11 @@ opt-in (`pnpm keep-awake:smoke`). See
 ## Stream Deck
 
 Stream Deck Studio lives in its own repository,
-[neolectron/streamdeck](https://github.com/neolectron/streamdeck), consumed as
-the `streamdeck` flake input. Frostbit enables its user service at graphical
+[neolectron/systemcontrol](https://github.com/neolectron/systemcontrol), consumed as
+the `systemcontrol` flake input. Frostbit enables its user service at graphical
 login (`modules/apps/streamdeck.nix`) with a device-specific active-session USB
 access rule (`hosts/frostbit/streamdeck.nix`). After pushing a change there, run
-`nix flake update streamdeck` here.
+`nix flake update systemcontrol` here.
 
 ## How this repo works
 

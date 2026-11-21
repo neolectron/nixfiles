@@ -50,8 +50,8 @@
     };
 
     # Stream Deck Studio; built with the host packages for its native HID addons.
-    streamdeck = {
-      url = "github:neolectron/streamdeck";
+    systemcontrol = {
+      url = "github:neolectron/systemcontrol";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

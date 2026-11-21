@@ -375,7 +375,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "spotifast": "spotifast",
-        "streamdeck": "streamdeck",
+        "systemcontrol": "systemcontrol",
         "vicinae": "vicinae",
         "vicinae-extensions": "vicinae-extensions",
         "zerofetch": "zerofetch"
@@ -445,23 +445,23 @@
         "type": "github"
       }
     },
-    "streamdeck": {
+    "systemcontrol": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795233156,
-        "narHash": "sha256-h27G8DspZ5T7NmPhyMRdwmQ25Cr4qeG5u9HvE131AkM=",
+        "lastModified": 1795234535,
+        "narHash": "sha256-BOrri1P+Iu6zWDzvSoCpxw1ayc/p2qojlReKEI1TjgI=",
         "owner": "neolectron",
-        "repo": "streamdeck",
-        "rev": "603e6410b0c3674561054013eb991811e29f7629",
+        "repo": "systemcontrol",
+        "rev": "642bcad5bdceafa3e9aaebe61f41095b7d06b725",
         "type": "github"
       },
       "original": {
         "owner": "neolectron",
-        "repo": "streamdeck",
+        "repo": "systemcontrol",
         "type": "github"
       }
     },

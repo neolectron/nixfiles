@@ -23,7 +23,7 @@ different fixes because their renderers do not use fontconfig's glyph fallback.
 Use the development shell for the same font and pnpm version as the package:
 
 ```sh
-# In ~/dev/streamdeck
+# In ~/dev/systemcontrol
 nix develop --command pnpm check
 # In nixfiles
 nix flake check
