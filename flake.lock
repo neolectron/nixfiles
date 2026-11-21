@@ -375,6 +375,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "spotifast": "spotifast",
+        "streamdeck": "streamdeck",
         "vicinae": "vicinae",
         "vicinae-extensions": "vicinae-extensions",
         "zerofetch": "zerofetch"
@@ -441,6 +442,26 @@
       "original": {
         "owner": "crmne",
         "repo": "spotifast",
+        "type": "github"
+      }
+    },
+    "streamdeck": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795233156,
+        "narHash": "sha256-h27G8DspZ5T7NmPhyMRdwmQ25Cr4qeG5u9HvE131AkM=",
+        "owner": "neolectron",
+        "repo": "streamdeck",
+        "rev": "603e6410b0c3674561054013eb991811e29f7629",
+        "type": "github"
+      },
+      "original": {
+        "owner": "neolectron",
+        "repo": "streamdeck",
         "type": "github"
       }
     },

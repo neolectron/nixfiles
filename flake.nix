@@ -49,6 +49,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Stream Deck Studio; built with the host packages for its native HID addons.
+    streamdeck = {
+      url = "github:neolectron/streamdeck";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zerofetch = {
       url = "github:peachey2k2/0fetch";
       inputs.nixpkgs.follows = "nixpkgs";

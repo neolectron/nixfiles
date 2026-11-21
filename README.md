@@ -71,28 +71,20 @@ registration requires separate explicit approval and is not enabled here.
 
 ## Local TypeScript tools
 
-The pnpm workspace contains `packages/system-control`, `packages/streamdeck`
-and `packages/keep-awake-mcp`. Existing Nix packages stay in place;
-`packages/node-global-packages` retains its standalone npm build and is excluded
-from the workspace.
+The pnpm workspace contains `packages/keep-awake-mcp`. Existing Nix packages
+stay in place; `packages/node-global-packages` retains its standalone npm build
+and is excluded from the workspace. The real keep-awake integration smoke is
+opt-in (`pnpm keep-awake:smoke`). See
+[keep-awake installation](packages/keep-awake-mcp/README.md).
 
-```sh
-nix-shell packages/streamdeck/shell.nix
-pnpm install --frozen-lockfile
-pnpm check
-pnpm streamdeck:demo
-```
+## Stream Deck
 
-`pnpm check` runs lint, formatting, type checks and tests. TypeScript runs directly
-through Node and tsx; these tools do not have a build script. The real keep-awake
-integration smoke is opt-in (`pnpm keep-awake:smoke`).
-
-Frostbit enables the Nix-packaged Stream Deck Studio user service at graphical
-login, with a device-specific active-session USB access rule. See
-[automatic startup and targeted activation](docs/streamdeck-service.md),
-[Stream Deck commands](packages/streamdeck/README.md), and
-[keep-awake installation](packages/keep-awake-mcp/README.md). MCP client
-registration remains separate.
+Stream Deck Studio lives in its own repository,
+[neolectron/streamdeck](https://github.com/neolectron/streamdeck), consumed as
+the `streamdeck` flake input. Frostbit enables its user service at graphical
+login (`modules/apps/streamdeck.nix`) with a device-specific active-session USB
+access rule (`hosts/frostbit/streamdeck.nix`). After pushing a change there, run
+`nix flake update streamdeck` here.
 
 ## How this repo works
 

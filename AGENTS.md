@@ -107,19 +107,12 @@ Use a lowercase, specific type such as `feat`, `fix`, `docs`, `refactor`,
 `test`, `build`, `ci`, `chore`, or `perf`. Avoid vague subjects such as
 `WIP`, `update`, or `changes`.
 
-## Stream Deck TypeScript standards
+## Stream Deck
 
-For `packages/streamdeck` and `packages/system-control`, use the shared Oxlint/Oxfmt configuration derived from
-Formula. Run `pnpm lint`, `pnpm format`, `pnpm typecheck` and `pnpm test` before
-committing; `pnpm check` runs all four. Use `pnpm format:fix` to apply formatting.
-Vitest and `@effect/vitest` cover the library; retain meaningful regression tests.
-
-Write React views with JSX in `.tsx` files. Execute scripts with
-`node --import tsx`; development uses Node's `--watch`. Keep `noEmit`, explicit
-`.ts`/`.tsx` import extensions and direct module imports, without a build script
-or barrel files. Platform I/O uses Effect platform services, not Node built-ins.
-Keep plugin metadata, effects and presentation inside their existing boundaries.
-The separate keep-awake package retains its own packaging and test runner.
+Stream Deck Studio and `system-control` live in `~/dev/streamdeck`
+(`github:neolectron/streamdeck`), consumed as the `streamdeck` flake input.
+Edit them there; here only `modules/apps/streamdeck.nix` and the frostbit udev
+rule remain. Pick up a pushed change with `nix flake update streamdeck`.
 
 ## MCP Tools
 

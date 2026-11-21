@@ -23,8 +23,9 @@ different fixes because their renderers do not use fontconfig's glyph fallback.
 Use the development shell for the same font and pnpm version as the package:
 
 ```sh
-nix-shell packages/streamdeck/shell.nix
-pnpm check
+# In ~/dev/streamdeck
+nix develop --command pnpm check
+# In nixfiles
 nix flake check
 nix build .#nixosConfigurations.frostbit.config.home-manager.users.neolectron.home.activationPackage
 ```

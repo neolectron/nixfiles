@@ -39,7 +39,7 @@ The package exports `build`, `typecheck`, `test` and opt-in `smoke` scripts. Dep
 
 ```sh
 # From nixfiles root, workspace development:
-nix-shell packages/streamdeck/shell.nix
+nix shell nixpkgs#nodejs_24 nixpkgs#pnpm_12
 pnpm install --frozen-lockfile
 pnpm --filter keep-awake-mcp typecheck
 pnpm keep-awake:test
