@@ -62,8 +62,9 @@ remain hardware-agnostic, and host-specific values remain under `hosts/`.
 When the entire update, Home Manager activation, validation, and system switch
 succeed, stage only this run's files. Inspect `git diff --cached` and
 `git diff --cached --check`, then create a specific Conventional Commit with a
-body covering inputs, fixes, Home Manager activation, and validation. Do not
-push unless the request explicitly includes it.
+body covering inputs, fixes, Home Manager activation, and validation. Then
+push to `origin/main` and confirm `git status` is clean and up to date. A run
+never ends with uncommitted changes or unpushed commits.
 
 Always report deferred major updates, input changes, Home Manager additions,
 validation/switch results, warnings, commit hash, changed files, and risks.

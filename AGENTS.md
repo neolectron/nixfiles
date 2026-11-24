@@ -8,8 +8,12 @@ Desktop runs the **niri** Wayland compositor with the **Noctalia** shell.
 
 Work directly on `main` for this repository. Do not create feature branches,
 linked worktrees, or pull requests unless the user explicitly requests one.
-Preserve existing uncommitted changes and stage only the changes made for the
-current task.
+Every task ends committed **and pushed** to `origin/main`: never leave
+uncommitted changes or unpushed commits behind. Before starting, run
+`git status --short` and `git log origin/main..main` in `~/dev/nixfiles`; if
+either shows leftover work, ask the user whether to commit or discard it, then
+resolve it in the same task. The rebuild helper builds that checkout as-is,
+uncommitted changes included, so stale changes there silently ship.
 
 ## Architecture
 
