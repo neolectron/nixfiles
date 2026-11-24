@@ -1,20 +1,17 @@
 { inputs, ... }:
 {
+  # Vicinae comes from nixpkgs: Hydra prebuilds it against the host Mesa,
+  # whereas the upstream flake rebuilds it from source on every update.
   flake.modules.homeManager.vicinae =
     { pkgs, ... }:
     {
-      imports = [
-        inputs.vicinae.homeManagerModules.default
-      ];
-
       programs.vicinae = {
         enable = true;
+        # Keep settings.json writable: Vicinae saves GUI changes there.
+        mutableSettings = true;
         systemd = {
           enable = true;
           autoStart = true;
-          environment = {
-            USE_LAYER_SHELL = 1;
-          };
         };
         settings = {
           telemetry.system_info = false;
@@ -23,5 +20,7 @@
           nix
         ];
       };
+
+      systemd.user.services.vicinae.Service.Environment = [ "USE_LAYER_SHELL=1" ];
     };
 }

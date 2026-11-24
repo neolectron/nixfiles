@@ -20,21 +20,10 @@
       url = "github:noctalia-dev/noctalia/v5.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Built with the host packages so it loads the system Mesa driver: a GL app
-    # carrying its own Mesa must export it to every program it launches.
-    vicinae = {
-      url = "github:vicinaehq/vicinae";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Vicinae and Spotifast come from nixpkgs (prebuilt, host Mesa). The
+    # extensions flake only uses Vicinae's build helpers, not the app.
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.vicinae.follows = "vicinae";
-    };
-
-    # Same reason as Vicinae: the host Mesa, not a private one.
-    spotifast = {
-      url = "github:crmne/spotifast";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

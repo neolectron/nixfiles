@@ -23,6 +23,7 @@ let
     "nix"
     "locale"
     "graphics"
+    "hardware-diagnostics"
     "sound"
     "wsl-mount"
 

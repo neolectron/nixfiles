@@ -1,10 +1,10 @@
-{ inputs, ... }:
+{ ... }:
 {
   flake.modules.nixos.spotifast =
     { pkgs, ... }:
     let
-      system = pkgs.stdenv.hostPlatform.system;
-      upstreamPackage = inputs.spotifast.packages.${system}.default;
+      # From nixpkgs: Hydra prebuilds it, the upstream flake compiles it.
+      upstreamPackage = pkgs.spotifast;
       fontPackage = pkgs.symlinkJoin {
         name = "${upstreamPackage.name}-cjk-fonts";
         paths = [ upstreamPackage ];
