@@ -70,6 +70,9 @@ in
 
       programs.noctalia.settings = {
         idle.behavior.suspend.enabled = false;
+        # Noctalia's lock client dies on output hotplug (noctalia#5349), leaving
+        # niri locked with no lock surface; the room is private, so skip the lock.
+        idle.behavior.lock.enabled = false;
         location.address = "Toulouse";
         wallpaper.directory = "/home/${username}/Pictures/Wallpapers";
         notification.monitors = [ "DP-1" ];
