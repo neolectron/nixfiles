@@ -51,6 +51,7 @@ let
     "spotify"
     "spotifast"
     "chataigne"
+    "tuyau"
     "music-prod"
     "media-stack"
 

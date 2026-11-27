@@ -44,6 +44,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # PipeWire patchbay; its GPU editor loads the host Mesa driver.
+    tuyau = {
+      url = "github:Vincent-HD/tuyau";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zerofetch = {
       url = "github:peachey2k2/0fetch";
       inputs.nixpkgs.follows = "nixpkgs";

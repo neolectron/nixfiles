@@ -376,6 +376,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "systemcontrol": "systemcontrol",
+        "tuyau": "tuyau",
         "vicinae-extensions": "vicinae-extensions",
         "zerofetch": "zerofetch"
       }
@@ -467,6 +468,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tuyau": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795707925,
+        "narHash": "sha256-CpdntSJhjsXXBWJL7VHZJ5cnCk0OJI7E++eK26/kx2g=",
+        "owner": "Vincent-HD",
+        "repo": "tuyau",
+        "rev": "71493cf873bcbb0b240e5230ed02a65315cc59ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Vincent-HD",
+        "repo": "tuyau",
         "type": "github"
       }
     },
