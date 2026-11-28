@@ -4,16 +4,30 @@ NixOS configuration using **flake-parts** + **import-tree**.
 Every `.nix` file under `modules/` and `hosts/` is auto-imported as a flake-parts module.
 Desktop runs the **niri** Wayland compositor with the **Noctalia** shell.
 
-## Git workflow
+## Git workflow — everything committed, always
 
-Work directly on `main` for this repository. Do not create feature branches,
-linked worktrees, or pull requests unless the user explicitly requests one.
-Every task ends committed **and pushed** to `origin/main`: never leave
-uncommitted changes or unpushed commits behind. Before starting, run
-`git status --short` and `git log origin/main..main` in `~/dev/nixfiles`; if
-either shows leftover work, ask the user whether to commit or discard it, then
-resolve it in the same task. The rebuild helper builds that checkout as-is,
-uncommitted changes included, so stale changes there silently ship.
+**Non-negotiable: this repository must never hold uncommitted or unpushed
+work.** Every change, including a lone `flake.lock` from `nix flake update`
+or `update-pins`, a formatter run, or a one-line fix, is committed and pushed
+to `origin/main` before the task ends. No exceptions, no "I'll leave it for
+the user".
+
+- Work directly on `main`. Do not create feature branches or pull requests
+  unless the user explicitly asks. If you work in a separate worktree (agent
+  thread workspaces), fast-forward `main` in `~/dev/nixfiles` to your commit
+  and push it; never leave work on a side branch.
+- Before starting, run `git status --short` and `git log origin/main..main`
+  in `~/dev/nixfiles`. If either shows leftover work, ask the user whether to
+  commit or discard it, then resolve it in the same task.
+- Commit as soon as a change is validated; do not batch it behind later steps.
+  Commands that touch tracked files (`nix flake update`, `update-pins`,
+  `nix fmt`, scripts) count as changes too.
+- Before your final message, re-run `git status --short` and
+  `git log origin/main..main` in `~/dev/nixfiles` (and in your worktree, if
+  any). Both must print nothing. If they don't, you are not done.
+
+The rebuild helper builds `~/dev/nixfiles` as-is, uncommitted changes
+included, so stale changes there silently ship.
 
 ## Architecture
 
