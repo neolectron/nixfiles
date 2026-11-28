@@ -45,10 +45,14 @@ scripts/nixos-rebuild-gui switch --flake .#frostbit
 # Evaluate without building (catches Nix-level errors fast)
 nix flake check
 
-# Update all flake inputs / a single input
-nix flake update
-nix flake update <input-name>
+# Update every flake input and pinned package (see docs/UPDATE_COMMANDS.md)
+nix run .#update-pins
+nix run .#update-pins -- --only <input-or-package>
 ```
+
+Pinned packages under `packages/` follow `.codex/skills/nix-pinned-package/SKILL.md`:
+each one declares `passthru.updateScript = packageUpdater.script { ... }` or a hold in
+`scripts/update-pins.json`. Never write a per-package `update.ts`.
 
 ## Install and update workflow
 

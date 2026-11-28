@@ -24,6 +24,7 @@
   wayland,
   xz,
   zlib,
+  packageUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -33,6 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchurl {
     url = "https://github.com/dev47apps/droidcam-obs-client/releases/download/droidcam-${finalAttrs.version}/droidcam_client_${finalAttrs.version}_amd64.deb";
     hash = "sha256-yzAn5k1lnbCWfjoJVfOBJA/loocE4rYDH+5F5cEUUWU=";
+  };
+
+  # Release tags are named droidcam-<version>.
+  passthru.updateScript = packageUpdater.script {
+    attr = "droidcam-client";
+    file = ./default.nix;
+    nixUpdateArgs = [
+      "--use-github-releases"
+      "--version-regex=droidcam-(.*)"
+    ];
   };
 
   nativeBuildInputs = [

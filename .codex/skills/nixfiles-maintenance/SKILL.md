@@ -25,7 +25,9 @@ remain hardware-agnostic, and host-specific values remain under `hosts/`.
 1. Report deferred major upgrades separately. Include only verified candidates
    and official release-note sources; distinguish current/proposed release,
    relevant breakage, and expected migration work.
-2. Update compatible flake inputs, then run `nix flake check`.
+2. Update compatible flake inputs and pinned packages with
+   `nix run .#update-pins` (see `docs/UPDATE_COMMANDS.md`), then run
+   `nix flake check`.
 3. Build the Home Manager activation package for the NixOS-integrated user;
    do not call a standalone `home-manager switch` because this repo has no
    `homeConfigurations` output:

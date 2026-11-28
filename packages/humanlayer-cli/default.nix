@@ -2,6 +2,7 @@
   lib,
   buildFHSEnv,
   fetchurl,
+  packageUpdater,
   stdenvNoCC,
 }:
 
@@ -27,6 +28,16 @@ buildFHSEnv {
   name = "humanlayer";
   runScript = "${unwrapped}/bin/humanlayer";
   targetPkgs = pkgs: [ pkgs.glibc ];
+
+  # nix-update reads the version and tarball through these; npm `latest` names the release.
+  passthru = {
+    inherit (unwrapped) version src;
+    updateScript = packageUpdater.script {
+      attr = "humanlayer-cli";
+      file = ./default.nix;
+      latestVersion = "curl -fsS https://registry.npmjs.org/@humanlayer/cli-linux-x64/latest | jq -r .version";
+    };
+  };
 
   meta = {
     description = "HumanLayer CLI for daemon management and authentication";

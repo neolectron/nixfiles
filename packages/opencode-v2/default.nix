@@ -1,11 +1,10 @@
 {
-  bun,
   fetchurl,
   lib,
+  packageUpdater,
   makeBinaryWrapper,
   ripgrep,
   stdenvNoCC,
-  updateScriptZod,
   wayland,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -42,11 +41,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ wayland ]}
   '';
 
-  passthru.updateScript = [
-    (lib.getExe bun)
-    ./update.ts
-    "${updateScriptZod}/index.js"
-  ];
+  # opencode.ai's update API names the release; nix-update re-hashes the npm tarball.
+  passthru.updateScript = packageUpdater.script {
+    attr = "opencode-v2";
+    file = ./default.nix;
+    latestVersion = "curl -fsS https://opencode.ai/update/api/latest/cli/npm | jq -r .version";
+  };
 
   meta = {
     description = "OpenCode 2 AI coding agent";

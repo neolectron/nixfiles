@@ -13,6 +13,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Upstream nix-update drives every pinned package update (packages/package-updater);
+    # nixpkgs' release can lag behind flake-evaluation fixes.
+    nix-update = {
+      url = "github:Mic92/nix-update";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Niri is built with the host packages by its NixOS module.
     niri.url = "github:sodiboo/niri-flake";
     # Noctalia loads the host Mesa driver into its process; its glibc must match.
@@ -44,7 +51,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # PipeWire patchbay; its GPU editor loads the host Mesa driver.
+    # PipeWire patchbay: only its Home Manager module is used. The package is
+    # the prebuilt release binary in packages/tuyau.
     tuyau = {
       url = "github:Vincent-HD/tuyau";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -2,24 +2,14 @@
 {
   # Declarative PipeWire patchbay: GPU graph editor plus `tuyau` CLI.
   flake.modules.homeManager.tuyau =
-    { config, lib, ... }:
+    { pkgs, ... }:
     {
       imports = [ inputs.tuyau.homeManagerModules.default ];
-      programs.tuyau.enable = true;
-
-      # Upstream ships no desktop file; this one puts the editor in launchers.
-      xdg.desktopEntries.tuyau = {
-        name = "tuyau";
-        genericName = "PipeWire Patchbay";
-        comment = "Wire PipeWire nodes in a graph editor";
-        exec = lib.getExe config.programs.tuyau.package;
-        icon = "${inputs.tuyau}/assets/icon.svg";
-        terminal = false;
-        categories = [
-          "AudioVideo"
-          "Audio"
-          "Mixer"
-        ];
+      programs.tuyau = {
+        enable = true;
+        # The pinned release binary (with its desktop entry and icon) instead of
+        # the input's from-source Rust build.
+        package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.tuyau;
       };
     };
 }

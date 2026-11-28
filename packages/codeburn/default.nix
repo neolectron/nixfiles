@@ -1,12 +1,11 @@
 {
   lib,
   buildNpmPackage,
-  bun,
   fetchFromGitHub,
   fetchurl,
   makeWrapper,
   nodejs_24,
-  updateScriptZod,
+  packageUpdater,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -23,9 +22,17 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-opz1jon0MTPy8dCgQ2Ar4mG/PET7XD2PjLgwlle+RB8=";
   };
 
-  npmArtifact = fetchurl {
-    url = "https://registry.npmjs.org/codeburn/-/codeburn-${finalAttrs.version}.tgz";
-    hash = "sha512-jK5T46Mh1TSEns6mABZFdYh96oZH6QukZ+ueYYzUk8YuMF8dzLNDeHnIAlE3AlaI0QiSq0E9Dl8IPW2H+EkU2Q==";
+  passthru = {
+    sources.npm-artifact = fetchurl {
+      url = "https://registry.npmjs.org/codeburn/-/codeburn-${finalAttrs.version}.tgz";
+      hash = "sha512-jK5T46Mh1TSEns6mABZFdYh96oZH6QukZ+ueYYzUk8YuMF8dzLNDeHnIAlE3AlaI0QiSq0E9Dl8IPW2H+EkU2Q==";
+    };
+    # The npm `latest` tag names the release; nix-update also refreshes npmDepsHash.
+    updateScript = packageUpdater.script {
+      attr = "codeburn";
+      file = ./default.nix;
+      latestVersion = "curl -fsS https://registry.npmjs.org/codeburn/latest | jq -r .version";
+    };
   };
 
   npmDepsHash = "sha256-VQ7+SvDDr83tZCj53kiBFHoUx7syBFvRzgPmOJoOvDg=";
@@ -37,7 +44,7 @@ buildNpmPackage (finalAttrs: {
 
     packageDirectory="$out/lib/node_modules/codeburn"
     mkdir -p "$packageDirectory"
-    tar -xzf "${finalAttrs.npmArtifact}" --strip-components=1 -C "$packageDirectory"
+    tar -xzf "${finalAttrs.passthru.sources.npm-artifact}" --strip-components=1 -C "$packageDirectory"
     cp -r node_modules "$packageDirectory/node_modules"
 
     makeWrapper ${lib.getExe nodejs_24} "$out/bin/codeburn" \
@@ -45,12 +52,6 @@ buildNpmPackage (finalAttrs: {
 
     runHook postInstall
   '';
-
-  passthru.updateScript = [
-    (lib.getExe bun)
-    ./update.ts
-    "${updateScriptZod}/index.js"
-  ];
 
   meta = {
     description = "Local-first CLI and MCP server for analyzing AI coding-agent spend";

@@ -1,112 +1,28 @@
 {
-  "denylist": ["opencodex"],
-  "updates": [
-    {
-      "name": "codeburn",
-      "type": "nix-update",
-      "description": "CodeBurn tagged source, npm artifact, and dependency closure",
-      "systems": ["x86_64-linux"],
-      "command": [
-        "nix",
-        "run",
-        "github:Mic92/nix-update",
-        "--",
-        "--flake",
-        "codeburn",
-        "--use-update-script"
-      ]
-    },
-    {
-      "name": "opencode-v2",
-      "type": "nix-update",
-      "description": "OpenCode V2 current-platform npm binary",
-      "systems": ["x86_64-linux"],
-      "command": [
-        "nix",
-        "run",
-        "github:Mic92/nix-update",
-        "--",
-        "--flake",
-        "opencode-v2",
-        "--use-update-script"
-      ]
-    },
-    {
-      "name": "opencodex",
-      "type": "nix-update",
-      "description": "OpenCodex release, lockfile, and Bun dependency closure",
-      "systems": ["x86_64-linux"],
-      "command": [
-        "nix",
-        "run",
-        "github:Mic92/nix-update",
-        "--",
-        "--flake",
-        "opencodex",
-        "--use-update-script"
-      ]
-    },
-    {
-      "name": "wifi-audio-streaming",
-      "type": "nix-update",
-      "description": "WiFi Audio Streaming AppImage release",
-      "systems": ["x86_64-linux"],
-      "command": [
-        "nix",
-        "run",
-        "github:Mic92/nix-update",
-        "--",
-        "--flake",
-        "wifi-audio-streaming",
-        "--use-update-script"
-      ]
-    },
-    {
-      "name": "flake-inputs",
-      "type": "flake-inputs",
-      "description": "Update direct flake inputs using the repository policy",
-      "systems": ["x86_64-linux"],
-      "command": ["./scripts/update-flake-inputs"]
-    }
-  ],
+  "holds": {
+    "ast-outline": "Bundles exact tree-sitter grammar wheels and sources; bump each grammar by hand, then run `nix build .#ast-outline`",
+    "calldiff": "Commit-pinned to match Astahmer's skill bundle; edit rev, hashes and npmDepsHash together, then run `nix build .#calldiff`",
+    "codex-lab-mcp": "Local script defined in this repository",
+    "frostbit-streamdeck-udev-rules": "Local udev rules defined in this repository",
+    "keep-awake-mcp": "Local project defined in this repository",
+    "node-global-packages": "Versions come from packages/node-global-packages/package-lock.json; update it with npm, then refresh npmDepsHash",
+    "opencodex": "Its bunDeps fixed-output hash is outside nix-update; bump version and both fetch hashes, set bunDeps outputHash to lib.fakeHash, then copy the hash `nix build .#opencodex` reports",
+    "package-updater": "Local update tool defined in this repository",
+    "secret": "Local script defined in this repository",
+    "vtask": "Local script defined in this repository"
+  },
   "validations": {
     "fast": [
       {
-        "name": "flake check",
-        "command": ["nix", "flake", "check", "--no-build"],
-        "systems": ["x86_64-linux"]
-      },
-      {
-        "name": "CodeBurn evaluation",
-        "command": ["nix", "eval", ".#codeburn.drvPath", "--raw"],
-        "systems": ["x86_64-linux"]
-      },
-      {
-        "name": "OpenCode V2 evaluation",
-        "command": ["nix", "eval", ".#opencode-v2.drvPath", "--raw"],
-        "systems": ["x86_64-linux"]
-      },
-      {
-        "name": "OpenCodex evaluation",
-        "command": ["nix", "eval", ".#opencodex.drvPath", "--raw"],
-        "systems": ["x86_64-linux"]
-      },
-      {
-        "name": "WiFi Audio Streaming evaluation",
-        "command": ["nix", "eval", ".#wifi-audio-streaming.drvPath", "--raw"],
-        "systems": ["x86_64-linux"]
+        "name": "frostbit eval",
+        "command": ["nix", "eval", ".#nixosConfigurations.frostbit.config.system.build.toplevel.drvPath", "--raw"]
       }
     ],
     "full": [
       {
         "name": "frostbit system build",
-        "command": [
-          "nix",
-          "build",
-          ".#nixosConfigurations.frostbit.config.system.build.toplevel",
-          "--no-link"
-        ],
-        "systems": ["x86_64-linux"]
+        "systems": ["x86_64-linux"],
+        "command": ["nix", "build", ".#nixosConfigurations.frostbit.config.system.build.toplevel", "--no-link"]
       }
     ]
   }
