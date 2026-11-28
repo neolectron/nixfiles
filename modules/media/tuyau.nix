@@ -10,6 +10,8 @@
         # The pinned release binary (with its desktop entry and icon) instead of
         # the input's from-source Rust build.
         package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.tuyau;
+        # User service running `tuyau watch`, started with PipeWire at login.
+        service.enable = true;
       };
     };
 }
