@@ -370,11 +370,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796296338,
-        "narHash": "sha256-hEnLtatZormcz9vqWh9fImpA3iZw/lM1U/WSOGhSEq4=",
+        "lastModified": 1796409985,
+        "narHash": "sha256-4Srv3uxO4g6+l5b4vWmjfPt37L4MTmv7t3nt6SEFDas=",
         "owner": "neolectron",
         "repo": "systemcontrol",
-        "rev": "07bf31dad6fc674a6eb47ab5dea449c494e80894",
+        "rev": "6ff043a1661da0b9ba8a980a7c8c182d8a22392a",
         "type": "github"
       },
       "original": {
