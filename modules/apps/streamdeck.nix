@@ -5,21 +5,15 @@
     { config, lib, pkgs, ... }:
     let
       tokitoki = lib.getExe config.programs.tokitoki.package;
-      # DeepSeek Harness keeps its Claude logins and history in one home per
-      # account. Tokitoki scans the history of each, and polls a single Claude
-      # login from ~/.claude: the home whose token is freshest (the account in
-      # use). Expired logins are left alone, never refreshed from here.
+      # DeepSeek Harness keeps its Claude logins in one home per account (and no
+      # transcripts, so tokitoki sees no Claude spend). Tokitoki polls a single
+      # Claude login from ~/.claude: here the home whose token is freshest (the
+      # account in use). Expired logins are left alone, never refreshed from here.
       dshClaude = pkgs.writeShellApplication {
         name = "tokitoki-dsh-claude";
         runtimeInputs = [ pkgs.jq pkgs.coreutils ];
         text = ''
           homes=("$HOME"/.dsh/plugins/ai-accounts/homes/claude_*)
-          paths=$(printf '%s/projects\n' "$HOME/.claude" "''${homes[@]}" | jq -R . | jq -sc .)
-          file="$HOME/.config/tokitoki/config.json"
-          mkdir -p "$(dirname "$file")"
-          current=$(cat "$file" 2>/dev/null || echo '{}')
-          jq --argjson paths "$paths" '.providers."claude-code".paths = $paths' <<<"$current" >"$file.tmp"
-          mv "$file.tmp" "$file"
           now=$(( $(date +%s) * 1000 ))
           best="" best_expiry=0
           for home in "''${homes[@]}"; do
@@ -34,7 +28,7 @@
           view=$(mktemp -d)
           trap 'rm -rf "$view"' EXIT
           ln -s "$best" "$view/.claude"
-          HOME="$view" CLAUDE_CONFIG_DIR="$best" TOKITOKI_DATA_DIR="$data" TOKITOKI_CONFIG="$file" \
+          HOME="$view" CLAUDE_CONFIG_DIR="$best" TOKITOKI_DATA_DIR="$data" \
             ${tokitoki} poll --provider claude-code
         '';
       };
