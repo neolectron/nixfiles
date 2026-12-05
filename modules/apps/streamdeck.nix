@@ -5,17 +5,20 @@
     { config, lib, pkgs, ... }:
     let
       tokitoki = lib.getExe config.programs.tokitoki.package;
-      # DeepSeek Harness keeps its Claude logins in one home per account. Tokitoki
-      # polls a single Claude login from ~/.claude, so point it at the home whose
-      # token is freshest (the account in use); expired logins are left alone,
-      # never refreshed from here.
-      pollDshClaude = pkgs.writeShellApplication {
-        name = "tokitoki-poll-dsh-claude";
+      # DeepSeek Harness keeps its Claude logins and history in one home per
+      # account. Tokitoki scans the history of each, and polls a single Claude
+      # login from ~/.claude: the home whose token is freshest (the account in
+      # use). Expired logins are left alone, never refreshed from here.
+      dshClaude = pkgs.writeShellApplication {
+        name = "tokitoki-dsh-claude";
         runtimeInputs = [ pkgs.jq pkgs.coreutils ];
         text = ''
+          homes=("$HOME"/.dsh/plugins/ai-accounts/homes/claude_*)
+          paths=$(printf '%s/projects\n' "$HOME/.claude" "''${homes[@]}" | jq -R . | jq -sc .)
+          ${tokitoki} config set providers.claude-code.paths "$paths" >/dev/null
           now=$(( $(date +%s) * 1000 ))
           best="" best_expiry=0
-          for home in "$HOME"/.dsh/plugins/ai-accounts/homes/claude_*; do
+          for home in "''${homes[@]}"; do
             [ -f "$home/.credentials.json" ] || continue
             expiry=$(jq -r '.claudeAiOauth.expiresAt // 0' "$home/.credentials.json")
             if [ "$expiry" -gt "$now" ] && [ "$expiry" -gt "$best_expiry" ]; then
@@ -47,24 +50,11 @@
           interval = "5min";
         };
       };
-      # Codex reports its limits through the installed `codex` CLI.
-      systemd.user.services.tokitoki-poll.Service.Environment = [
-        "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
-      ];
-      systemd.user.services.tokitoki-poll-dsh-claude = {
-        Unit.Description = "Tokitoki quota poll of the DeepSeek Harness Claude login";
-        Service = {
-          Type = "oneshot";
-          ExecStart = lib.getExe pollDshClaude;
-        };
-      };
-      systemd.user.timers.tokitoki-poll-dsh-claude = {
-        Unit.Description = "Tokitoki quota poll of the DeepSeek Harness Claude login";
-        Timer = {
-          OnStartupSec = "1min";
-          OnUnitActiveSec = "5min";
-        };
-        Install.WantedBy = [ "timers.target" ];
+      # Codex reports its limits through the installed `codex` CLI. The DSH
+      # Claude login is polled right after, never while the main poll holds its lock.
+      systemd.user.services.tokitoki-poll.Service = {
+        Environment = [ "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin" ];
+        ExecStartPost = lib.getExe dshClaude;
       };
       # Traces, metrics and logs to the local Maple container (`systemcontrol-maple`,
       # OTLP/HTTP and its dashboard on 127.0.0.1:4319). Unreachable, they are dropped.
