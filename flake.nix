@@ -51,6 +51,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # AI account usage (quotas, spend) for the Stream Deck's tiles.
+    tokitoki = {
+      url = "github:astahmer/tokitoki";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # PipeWire patchbay: only its Home Manager module is used. The package is
     # the prebuilt release binary in packages/tuyau.
     tuyau = {

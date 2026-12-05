@@ -358,6 +358,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "systemcontrol": "systemcontrol",
+        "tokitoki": "tokitoki",
         "tuyau": "tuyau",
         "vicinae-extensions": "vicinae-extensions",
         "zerofetch": "zerofetch"
@@ -370,11 +371,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796409985,
-        "narHash": "sha256-4Srv3uxO4g6+l5b4vWmjfPt37L4MTmv7t3nt6SEFDas=",
+        "lastModified": 1796498643,
+        "narHash": "sha256-kTrkjlpWVBbkoYoBx0FEFYcJ6/iEc45ri021+Gwku4I=",
         "owner": "neolectron",
         "repo": "systemcontrol",
-        "rev": "6ff043a1661da0b9ba8a980a7c8c182d8a22392a",
+        "rev": "f97d71018c2722c9c038508014cb846a3bfecd93",
         "type": "github"
       },
       "original": {
@@ -427,6 +428,29 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tokitoki": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793986413,
+        "narHash": "sha256-HuY/n9jnEbVdlCf5lvYkvy7QFO1B0UCVNH9fsUwFMpE=",
+        "owner": "astahmer",
+        "repo": "tokitoki",
+        "rev": "c247046ae9dc46a066d3d8c61ac410610d9974d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "astahmer",
+        "repo": "tokitoki",
         "type": "github"
       }
     },
