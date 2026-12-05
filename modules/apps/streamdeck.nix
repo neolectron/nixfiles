@@ -15,7 +15,11 @@
         text = ''
           homes=("$HOME"/.dsh/plugins/ai-accounts/homes/claude_*)
           paths=$(printf '%s/projects\n' "$HOME/.claude" "''${homes[@]}" | jq -R . | jq -sc .)
-          ${tokitoki} config set providers.claude-code.paths "$paths" >/dev/null
+          file="$HOME/.config/tokitoki/config.json"
+          mkdir -p "$(dirname "$file")"
+          current=$(cat "$file" 2>/dev/null || echo '{}')
+          jq --argjson paths "$paths" '.providers."claude-code".paths = $paths' <<<"$current" >"$file.tmp"
+          mv "$file.tmp" "$file"
           now=$(( $(date +%s) * 1000 ))
           best="" best_expiry=0
           for home in "''${homes[@]}"; do
@@ -27,11 +31,10 @@
           done
           [ -n "$best" ] || exit 0
           data="''${XDG_DATA_HOME:-$HOME/.local/share}/tokitoki"
-          settings="''${XDG_CONFIG_HOME:-$HOME/.config}"
           view=$(mktemp -d)
           trap 'rm -rf "$view"' EXIT
           ln -s "$best" "$view/.claude"
-          HOME="$view" CLAUDE_CONFIG_DIR="$best" TOKITOKI_DATA_DIR="$data" XDG_CONFIG_HOME="$settings" \
+          HOME="$view" CLAUDE_CONFIG_DIR="$best" TOKITOKI_DATA_DIR="$data" TOKITOKI_CONFIG="$file" \
             ${tokitoki} poll --provider claude-code
         '';
       };
