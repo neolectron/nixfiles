@@ -53,6 +53,7 @@ let
     "chataigne"
     "tuyau"
     "music-prod"
+    "soundcraft"
     "media-stack"
 
     # Gaming
