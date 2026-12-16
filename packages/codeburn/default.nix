@@ -10,7 +10,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "codeburn";
-  version = "0.9.24";
+  version = "0.9.29";
   nodejs = nodejs_24;
 
   # Keep the tagged source tree for its lockfile and use the published npm
@@ -19,13 +19,13 @@ buildNpmPackage (finalAttrs: {
     owner = "getagentseal";
     repo = "codeburn";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-opz1jon0MTPy8dCgQ2Ar4mG/PET7XD2PjLgwlle+RB8=";
+    hash = "sha256-ErRuibxE+n7yxTdcJ/6KiGOhV83s1CcH9P33nJI5/Uw=";
   };
 
   passthru = {
     sources.npm-artifact = fetchurl {
       url = "https://registry.npmjs.org/codeburn/-/codeburn-${finalAttrs.version}.tgz";
-      hash = "sha512-jK5T46Mh1TSEns6mABZFdYh96oZH6QukZ+ueYYzUk8YuMF8dzLNDeHnIAlE3AlaI0QiSq0E9Dl8IPW2H+EkU2Q==";
+      hash = "sha256-esUmgRDNjfXhBT5QglVPHFb6OpjFsFXbbC42MRN7el0=";
     };
     # The npm `latest` tag names the release; nix-update also refreshes npmDepsHash.
     updateScript = packageUpdater.script {
@@ -35,7 +35,7 @@ buildNpmPackage (finalAttrs: {
     };
   };
 
-  npmDepsHash = "sha256-VQ7+SvDDr83tZCj53kiBFHoUx7syBFvRzgPmOJoOvDg=";
+  npmDepsHash = "sha256-6wpzlGENp8TDGUB0xVBSgJ6+pemN/4S1wokC1yg035Y=";
   npmInstallFlags = [ "--omit=dev" ];
   dontNpmBuild = true;
 

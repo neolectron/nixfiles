@@ -7,12 +7,12 @@
     { pkgs, ... }:
     let
       pname = "paper-desktop";
-      version = "0.5.19";
+      version = "0.5.20";
 
       src = pkgs.fetchurl {
         url = "https://download.paper.design/linux/appImage/x64";
         name = "${pname}-${version}.AppImage";
-        hash = "sha256-YKZUYnYHCJ8ARLLPjEY20bAZ2Qdx0PrsrteDdLJa4Es=";
+        hash = "sha256-310GjeGf1s0ZLbnBHg5KMlN49JilRkS6+ESTN52y9qU=";
       };
 
       extracted = pkgs.appimageTools.extract { inherit pname version src; };

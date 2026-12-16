@@ -9,11 +9,11 @@
 let
   unwrapped = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "humanlayer-cli-unwrapped";
-    version = "0.31.155";
+    version = "0.40.7";
 
     src = fetchurl {
       url = "https://registry.npmjs.org/@humanlayer/cli-linux-x64/-/cli-linux-x64-${finalAttrs.version}.tgz";
-      hash = "sha512-PzLpEhXxNbxfGJlq6o+Bs6aJ4A6TALRHq1lofRUwCQpPILyOYKgsW4D+iOwjZB7IBSxTidPtXi2QcgntxqEpAg==";
+      hash = "sha256-kXwzUiq8LtYJX+jl4neC+up7S+epwg69mAa0sx7d/7A=";
     };
 
     sourceRoot = "package";
