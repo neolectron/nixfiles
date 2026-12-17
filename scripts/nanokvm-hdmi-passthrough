@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Control the NanoKVM Pro "HDMI Passthrough" switch through its web API.
+#
+# After the screens power off, the monitor behind the KVM's passthrough port
+# (HDMI-A-1 on frostbit) can lose its EDID and reconnect every few seconds.
+# Turning passthrough off and on again, as the web UI toggle does, restores it.
+#
+# Usage: nanokvm-hdmi-passthrough [status|on|off|toggle]   (default: toggle)
+#
+# Credentials come from ~/.config/nanokvm/credentials (mode 600), never argv:
+#   NANOKVM_URL=https://192.168.1.34
+#   NANOKVM_USERNAME=admin
+#   NANOKVM_PASSWORD=...
+set -euo pipefail
+
+credentials_file="${NANOKVM_CREDENTIALS:-${XDG_CONFIG_HOME:-$HOME/.config}/nanokvm/credentials}"
+toggle_delay_seconds="${NANOKVM_TOGGLE_DELAY:-2}"
+
+die() {
+  echo "nanokvm-hdmi-passthrough: $*" >&2
+  exit 1
+}
+
+[[ -r "$credentials_file" ]] || die "missing credentials file: $credentials_file"
+[[ "$(stat -c %a "$credentials_file")" == 600 ]] || die "$credentials_file must have mode 600"
+
+NANOKVM_URL="" NANOKVM_USERNAME="" NANOKVM_PASSWORD=""
+while IFS='=' read -r key value; do
+  case "$key" in
+    NANOKVM_URL | NANOKVM_USERNAME | NANOKVM_PASSWORD) printf -v "$key" '%s' "$value" ;;
+  esac
+done <"$credentials_file"
+[[ -n "$NANOKVM_URL" && -n "$NANOKVM_USERNAME" && -n "$NANOKVM_PASSWORD" ]] ||
+  die "$credentials_file must set NANOKVM_URL, NANOKVM_USERNAME and NANOKVM_PASSWORD"
+export NANOKVM_USERNAME NANOKVM_PASSWORD
+
+work_directory="$(mktemp -d)"
+trap 'rm -rf -- "$work_directory"' EXIT
+header_file="$work_directory/header"
+
+# The KVM serves a self-signed certificate, hence --insecure.
+kvm_curl() {
+  curl --silent --show-error --insecure --max-time 15 "$@"
+}
+
+# Fails unless the KVM answers {"code":0,...}; prints the response body.
+expect_ok() {
+  local response="$1" action="$2"
+  [[ "$(jq -r '.code' <<<"$response" 2>/dev/null)" == 0 ]] ||
+    die "$action failed: $response"
+  printf '%s\n' "$response"
+}
+
+login() {
+  local response token
+  # The password reaches curl through stdin, not its arguments.
+  response="$(jq -n '{username: env.NANOKVM_USERNAME, password: env.NANOKVM_PASSWORD}' |
+    kvm_curl -H 'Content-Type: application/json' --data @- "$NANOKVM_URL/api/auth/login")"
+  token="$(expect_ok "$response" login | jq -r '.data.token')"
+  [[ -n "$token" && "$token" != null ]] || die "login returned no token"
+  printf 'Cookie: nano-kvm-token=%s\n' "$token" >"$header_file"
+}
+
+get_passthrough() {
+  expect_ok "$(kvm_curl -H @"$header_file" "$NANOKVM_URL/api/vm/hdmi/passthrough")" status |
+    jq -r 'if .data.enabled then "on" else "off" end'
+}
+
+set_passthrough() {
+  local enabled="$1"
+  expect_ok "$(kvm_curl -H @"$header_file" -H 'Content-Type: application/json' \
+    --data "{\"enabled\":$enabled}" "$NANOKVM_URL/api/vm/hdmi/passthrough")" "set passthrough $enabled" >/dev/null
+}
+
+command="${1:-toggle}"
+case "$command" in
+  status | on | off | toggle) ;;
+  *) die "usage: nanokvm-hdmi-passthrough [status|on|off|toggle]" ;;
+esac
+
+login
+case "$command" in
+  status) ;;
+  on) set_passthrough true ;;
+  off) set_passthrough false ;;
+  toggle)
+    set_passthrough false
+    sleep "$toggle_delay_seconds"
+    set_passthrough true
+    ;;
+esac
+echo "passthrough: $(get_passthrough)"
