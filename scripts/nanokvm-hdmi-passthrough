@@ -25,7 +25,7 @@ die() {
 [[ "$(stat -c %a "$credentials_file")" == 600 ]] || die "$credentials_file must have mode 600"
 
 NANOKVM_URL="" NANOKVM_USERNAME="" NANOKVM_PASSWORD=""
-while IFS='=' read -r key value; do
+while IFS='=' read -r key value || [[ -n "$key" ]]; do
   case "$key" in
     NANOKVM_URL | NANOKVM_USERNAME | NANOKVM_PASSWORD) printf -v "$key" '%s' "$value" ;;
   esac
