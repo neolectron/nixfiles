@@ -12,6 +12,7 @@ let
     "frostbit-desktop"
     "frostbit-hardware"
     "frostbit-peripherals"
+    "frostbit-hdmi-full-rgb"
     "frostbit-boot"
     "frostbit-networking"
     "frostbit-audio-interface"
